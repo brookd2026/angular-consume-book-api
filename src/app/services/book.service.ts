@@ -18,11 +18,11 @@ export class BookService {
   }
 
   searchBooks(query: string): Observable<Book[]> {
-    return this.http.get<Book[]>(`${this.apiUrl}/FilterSearch/${query}`);
+    return this.http.get<Book[]>(`${this.apiUrl}/FilterSearch/${encodeURIComponent(query)}`);
   }
   
-  searchExactBook(query: string): Observable<Book> {
-    return this.http.get<Book>(`${this.apiUrl}/ExactNameSearch/${query}`);
+  searchExactBook(query: string): Observable<Book[]> {
+    return this.http.get<Book[]>(`${this.apiUrl}/ExactNameSearch/${encodeURIComponent(query)}`);
   }
 
   // CREATE

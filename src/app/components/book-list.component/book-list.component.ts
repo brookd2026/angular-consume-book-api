@@ -50,9 +50,9 @@ export class BookListComponent implements OnInit {
 
   searchExactBook(query: string) {
     this.bookService.searchExactBook(query).subscribe({
-      next: (book) => {
-        console.log(book);
-        this.books.set([book].flat()); // maintain single item array
+      next: (data) => {
+        console.log(data);
+        this.books.set(data);
       },
       error: (err) => console.error('API Error:', err),
     });

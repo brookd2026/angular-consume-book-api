@@ -20,7 +20,7 @@
   <h3>Add Book</h3>
   <div class="input-group mb-3">
     <input class="form-control me-2 rounded-2" type="text" placeholder="Add book name..." #bookToAdd />
-    <button class="btn btn-success" (click)="
+    <button class="btn btn-success rounded-2" (click)="
             addBook(bookToAdd.value);
             bookToAdd.value = '';
             this.isAdding.set(false);
@@ -62,13 +62,16 @@
   <div class="input-group">
     <br />
     <input class="form-control me-2 rounded-2" type="text" placeholder="Search books..." #bookInput />
-    <button class="btn btn-success rounded-2 me-2" (click)="searchBooks(bookInput.value); bookInput.value = ''">
+    <button class="btn btn-success rounded-2 me-1" (click)="searchBooks(bookInput.value); bookInput.value = ''">
       Search partial
     </button>
     <button class="btn btn-secondary rounded-2" (click)="searchExactBook(bookInput.value); bookInput.value = ''">
       Search Exact
     </button>
-    <button class="ms-1 btn btn-warning" (click)="fetchbooks()">Refresh</button>
+    <button class="ms-1 btn btn-warning rounded-2 me-1" (click)="fetchbooks()">Refresh</button>
+      <button class="btn btn-danger rounded-2" (click)="bookInput.value = ''">
+      Clear
+    </button>
   </div>
   }
 
