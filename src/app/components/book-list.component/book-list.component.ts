@@ -44,7 +44,7 @@ export class BookListComponent implements OnInit {
         console.log(data);
         this.books.set(data);
       },
-      error: (err) => console.error('API Err or:', err),
+      error: (err) => console.error('API Error:', err),
     });
   }
 
